@@ -1,0 +1,6 @@
+{
+  "name": "Muu Mehtha Ceremony · Tooba",
+  "description": "Digital invitation card for the Muu Mehtha Ceremony of Tooba on Sunday, 13th December 2026 at 6:00 PM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
