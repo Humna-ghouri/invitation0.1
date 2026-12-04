@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, MapPin, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUpRight, CalendarPlus, Download, MapPin, Volume2, VolumeX } from 'lucide-react';
 import { softMusic } from './utils/softMusic';
 
 const INVITATION = {
-  guest: 'Tooba',
+  title: 'Muu Mehtha',
   date: 'Sunday, 13th December 2026',
   time: '6:00 PM',
   mapQuery: '1107 Main Road PIB Colony Karachi',
   eventTime: '2026-12-13T18:00:00+05:00',
+  googleCalendarUrl:
+    'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Muu+Mehtha+Ceremony&dates=20261213T130000Z%2F20261213T160000Z&details=Join+us+to+celebrate+the+Muu+Mehtha+Ceremony+of+our+beloved+daughter.+Sunday%2C+13th+December+2026+at+6%3A00+PM.&location=1107+Main+Road%2C+PIB+Colony%2C+Karachi',
 };
 
 interface CountdownState {
@@ -35,6 +37,7 @@ export default function App() {
   const [opened, setOpened] = useState(false);
   const [showFx, setShowFx] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
+  const [calOpen, setCalOpen] = useState(false);
 
   const targetMs = useMemo(() => new Date(INVITATION.eventTime).getTime(), []);
   const [countdown, setCountdown] = useState<CountdownState>(() => computeCountdown(targetMs));
@@ -146,6 +149,34 @@ export default function App() {
     setMusicOn(nowPlaying);
   };
 
+  const handleDownloadIcs = () => {
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Muu Mehtha Ceremony//Invitation//EN',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      'UID:muu-mehtha-ceremony-20261213@invitation',
+      'DTSTAMP:20261203T120000Z',
+      'DTSTART:20261213T130000Z',
+      'DTEND:20261213T160000Z',
+      'SUMMARY:Muu Mehtha Ceremony',
+      'DESCRIPTION:Join us to celebrate the Muu Mehtha Ceremony of our beloved daughter.',
+      'LOCATION:1107 Main Road\\, PIB Colony\\, Karachi',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'muu-mehtha-ceremony.ics';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   return (
     <>
       {!introGone && (
@@ -206,7 +237,9 @@ export default function App() {
             <p className="bism rv" lang="ar" dir="rtl">
               بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
             </p>
-            <p className="sm rv">In the Name of Allah, the Most Merciful, the Most Compassionate</p>
+            <p className="bism-sub rv">
+              In the Name of Allah, the Most Merciful, the Most Compassionate
+            </p>
             <i className="orn rv" />
             <p className="rv">With the blessings of Allah Almighty,</p>
             <p className="rv">
@@ -215,13 +248,13 @@ export default function App() {
             <p className="rv">
               With immense happiness and gratitude, our family warmly invites you to join us for a
               special celebration as we gather to celebrate the Muu Mehtha Ceremony of our beloved{' '}
-              <b>{INVITATION.guest}</b>.
+              <b>daughter</b>.
             </p>
           </section>
 
           <section>
-            <h2 className="script gold rv" style={{ fontSize: '11.4cqw' }}>
-              Tooba
+            <h2 className="script gold rv" style={{ fontSize: '11.8cqw' }}>
+              {INVITATION.title}
             </h2>
             <p className="sm rv">A SWEET CELEBRATION OF LOVE &amp; BLESSINGS</p>
             <p className="rv">
@@ -283,6 +316,37 @@ export default function App() {
                 <span>SEC</span>
               </div>
             </div>
+            <div className="cal-wrap rv">
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setCalOpen((prev) => !prev)}
+                aria-expanded={calOpen}
+              >
+                <span className="btn-badge" aria-hidden="true">
+                  <CalendarPlus />
+                </span>
+                <span>Add to Calendar</span>
+                <ArrowUpRight className="btn-arrow" aria-hidden="true" />
+              </button>
+              {calOpen && (
+                <div className="cal-menu">
+                  <a
+                    className="cal-opt"
+                    href={INVITATION.googleCalendarUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <CalendarPlus aria-hidden="true" />
+                    <span>Google Calendar</span>
+                  </a>
+                  <button type="button" className="cal-opt" onClick={handleDownloadIcs}>
+                    <Download aria-hidden="true" />
+                    <span>Apple / Outlook (.ics)</span>
+                  </button>
+                </div>
+              )}
+            </div>
           </section>
 
           <section>
@@ -307,7 +371,7 @@ export default function App() {
             <p className="rv" style={{ marginTop: '3cqw' }}>
               <strong>With love &amp; duas,</strong>
               <br />
-              <em className="script" style={{ fontSize: '7.6cqw' }}>
+              <em className="script" style={{ fontSize: '8.4cqw' }}>
                 Our Family
               </em>
             </p>
