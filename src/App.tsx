@@ -23,9 +23,9 @@ const INVITATION = {
   googleCalendarUrl:
     'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Muu+Mehtha+Ceremony&dates=20261213T130000Z%2F20261213T160000Z&details=Join+us+to+celebrate+the+Muu+Mehtha+Ceremony+of+our+beloved+daughter.+Sunday%2C+13th+December+2026+at+6%3A00+PM.&location=1107+Main+Road%2C+PIB+Colony%2C+Karachi',
   whatsappUrl:
-    'https://wa.me/923390270795?text=Assalamu%20Alaikum!%20Warmest%20duas%20and%20blessings%20for%20the%20Muu%20Mehtha%20Ceremony%20%F0%9F%92%90',
-  callUrl: 'tel:+923390270795',
-  altCallUrl: 'tel:+923122285509',
+    'https://wa.me/923111319306?text=Assalamu%20Alaikum!%20Warmest%20duas%20and%20blessings%20for%20the%20Muu%20Mehtha%20Ceremony%20%F0%9F%92%90',
+  callUrl: 'tel:+923111319306',
+  altCallUrl: 'tel:+923390270795',
 };
 
 interface CountdownState {
